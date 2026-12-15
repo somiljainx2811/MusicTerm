@@ -1,0 +1,23 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:MusicTerm"
+        x:Class="MusicTerm.MainWindow"
+        Title="MusicTerm"
+        SystemDecorations="None"
+        CanResize="False"
+        WindowStartupLocation="CenterScreen"
+        Background="#1E1E1E">
+
+    <Window.ContextMenu>
+        <ContextMenu>
+            <MenuItem Header="Command palette  (Ctrl+P)" x:Name="PaletteMenuItem" Click="OpenPalette"/>
+            <MenuItem Header="Always on top" x:Name="AlwaysOnTopMenuItem" Click="ToggleAlwaysOnTopMenu"/>
+            <Separator/>
+            <MenuItem Header="Quit" Click="CloseWindow"/>
+        </ContextMenu>
+    </Window.ContextMenu>
+
+    <Border x:Name="Frame" BorderThickness="1" Padding="6" BorderBrush="#404040" Background="#1E1E1E">
+        <local:TerminalView x:Name="Term" Focusable="True"/>
+    </Border>
+</Window>

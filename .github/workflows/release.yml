@@ -1,0 +1,94 @@
+name: Release
+
+# Publish a release by pushing a tag:   git tag v2.1.0 && git push origin v2.1.0
+on:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+*']
+
+permissions:
+  contents: write
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+jobs:
+  verify:
+    name: Verify tag and run tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+      - name: Tag must match the version in Directory.Build.props and the changelog
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          ver=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' Directory.Build.props | head -1)
+          base="${tag%%-*}"
+          if [ "$base" != "$ver" ]; then echo "Tag $tag does not match <Version> $ver in Directory.Build.props"; exit 1; fi
+          grep -q "^## $base" CHANGELOG.md || { echo "CHANGELOG.md has no '## $base' section"; exit 1; }
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: dotnet run --project tests/MusicTerm.Tests -c Release
+
+  build:
+    name: Package (${{ matrix.rid }})
+    needs: verify
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - { os: ubuntu-latest,  rid: linux-x64 }
+          - { os: windows-latest, rid: win-x64 }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+      - name: Publish
+        shell: bash
+        run: dotnet publish src/MusicTerm/MusicTerm.csproj -c Release -r ${{ matrix.rid }} --self-contained false -o "dist/musicterm-${{ github.ref_name }}-${{ matrix.rid }}"
+      - name: Add docs and packaging files
+        shell: bash
+        run: |
+          d="dist/musicterm-${{ github.ref_name }}-${{ matrix.rid }}"
+          cp README.md CHANGELOG.md "$d"/
+          cp -r packaging "$d"/packaging
+      - name: Archive
+        shell: bash
+        run: |
+          cd dist
+          n="musicterm-${{ github.ref_name }}-${{ matrix.rid }}"
+          if [ "${{ matrix.rid }}" = "win-x64" ]; then 7z a "$n.zip" "$n" >/dev/null; else tar -czf "$n.tar.gz" "$n"; fi
+          ls -la
+      - uses: actions/upload-artifact@v4
+        with:
+          name: package-${{ matrix.rid }}
+          path: |
+            dist/*.zip
+            dist/*.tar.gz
+
+  release:
+    name: Create GitHub release
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+      - name: Checksums
+        run: cd artifacts && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt
+      - name: Release notes from the changelog
+        run: |
+          base="${GITHUB_REF_NAME#v}"; base="${base%%-*}"
+          awk -v v="$base" '$0 ~ "^## "v {f=1; next} /^## / && f {exit} f' CHANGELOG.md > notes.md
+          [ -s notes.md ] || echo "See CHANGELOG.md" > notes.md
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pre=""; case "$GITHUB_REF_NAME" in *-*) pre="--prerelease";; esac
+          gh release create "$GITHUB_REF_NAME" artifacts/* --title "MusicTerm $GITHUB_REF_NAME" --notes-file notes.md $pre

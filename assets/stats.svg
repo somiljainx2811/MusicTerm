@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="110" viewBox="0 0 900 110" role="img" aria-label="2 platforms, 11 screens, 58 palette commands, 5 themes, 9 EQ presets, 139 automated tests, 0 telemetry">
+<g><rect x="6.0" y="6" width="116.6" height="98" rx="12" fill="#232634" stroke="#2E3242"/>
+<text x="64.3" y="52" text-anchor="middle" font-family="'Inter','Segoe UI','Cantarell','Helvetica Neue',Arial,sans-serif" font-size="34" font-weight="800" fill="#51A2DA">2</text>
+<text x="64.3" y="74" text-anchor="middle" font-family="'Inter','Segoe UI','Cantarell','Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="600" fill="#E6E8F0">platforms</text>
+<text x="64.3" y="92" text-anchor="middle" font-family="'Inter','Segoe UI','Cantarell','Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#8B90A5">Fedora + Windows</text></g>
+<g><rect x="134.6" y="6" width="116.6" height="98" rx="12" fill="#232634" stroke="#2E3242"/>
+<text x="192.9" y="52" text-anchor="middle" font-family="'Inter','Segoe UI','Cantarell','Helvetica Neue',Arial,sans-serif" font-size="34" font-weight="800" fill="#5468F0">11</text>
+<text x="192.9" y="74" text-anchor="middle" font-family="'Inter','Segoe UI','Cantarell','Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="600" fill="#E6E8F0">screens</text>
+<text x="192.9" y="92" text-anchor="middle" font-family="'Inter','Segoe UI','Cantarell','Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#8B90A5">F1 to F9 and more</text></g>
+<g><rect x="263.1" y="6" width="116.6" height="98" rx="12" fill="#232634" stroke="#2E3242"/>
+<text x="321.4" y="52" text-anchor="middle" font-family="'Inter','Segoe UI','Cantarell','Helvetica Neue',Arial,sans-serif" font-size="34" font-weight="800" fill="#9B6BFF">58</text>
+<text x="321.4" y="74" text-anchor="middle" font-family="'Inter','Segoe UI','Cantarell','Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="600" fill="#E6E8F0">palette commands</text>
+<text x="321.4" y="92" text-anchor="middle" font-family="'Inter','Segoe UI','Cantarell','Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#8B90A5">Ctrl+P</text></g>
+<g><rect x="391.7" y="6" width="116.6" height="98" rx="12" fill="#232634" stroke="#2E3242"/>
+<text x="450.0" y="52" text-anchor="middle" font-family="'Inter','Segoe UI','Cantarell','Helvetica Neue',Arial,sans-serif" font-size="34" font-weight="800" fill="#F5A525">5</text>
+<text x="450.0" y="74" text-anchor="middle" font-family="'Inter','Segoe UI','Cantarell','Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="600" fill="#E6E8F0">themes</text>
+<text x="450.0" y="92" text-anchor="middle" font-family="'Inter','Segoe UI','Cantarell','Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#8B90A5">real colour</text></g>
+<g><rect x="520.3" y="6" width="116.6" height="98" rx="12" fill="#232634" stroke="#2E3242"/>
+<text x="578.6" y="52" text-anchor="middle" font-family="'Inter','Segoe UI','Cantarell','Helvetica Neue',Arial,sans-serif" font-size="34" font-weight="800" fill="#3ED68C">9</text>
+<text x="578.6" y="74" text-anchor="middle" font-family="'Inter','Segoe UI','Cantarell','Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="600" fill="#E6E8F0">EQ presets</text>
+<text x="578.6" y="92" text-anchor="middle" font-family="'Inter','Segoe UI','Cantarell','Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#8B90A5">10-band</text></g>
+<g><rect x="648.9" y="6" width="116.6" height="98" rx="12" fill="#232634" stroke="#2E3242"/>
+<text x="707.1" y="52" text-anchor="middle" font-family="'Inter','Segoe UI','Cantarell','Helvetica Neue',Arial,sans-serif" font-size="34" font-weight="800" fill="#3ED68C">139</text>
+<text x="707.1" y="74" text-anchor="middle" font-family="'Inter','Segoe UI','Cantarell','Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="600" fill="#E6E8F0">automated tests</text>
+<text x="707.1" y="92" text-anchor="middle" font-family="'Inter','Segoe UI','Cantarell','Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#8B90A5">logic + UI</text></g>
+<g><rect x="777.4" y="6" width="116.6" height="98" rx="12" fill="#232634" stroke="#2E3242"/>
+<text x="835.7" y="52" text-anchor="middle" font-family="'Inter','Segoe UI','Cantarell','Helvetica Neue',Arial,sans-serif" font-size="34" font-weight="800" fill="#F5606B">0</text>
+<text x="835.7" y="74" text-anchor="middle" font-family="'Inter','Segoe UI','Cantarell','Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="600" fill="#E6E8F0">telemetry</text>
+<text x="835.7" y="92" text-anchor="middle" font-family="'Inter','Segoe UI','Cantarell','Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#8B90A5">fully offline</text></g>
+</svg>

@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Pure, dependency-free logic: no Avalonia, no NAudio, no TagLib.
+       Everything here compiles and is unit-tested on any OS with just the .NET SDK. -->
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <RootNamespace>MusicTerm</RootNamespace>
+    <AssemblyName>MusicTerm.Core</AssemblyName>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="MusicTerm.Tests" />
+  </ItemGroup>
+</Project>

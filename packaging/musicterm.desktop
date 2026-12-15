@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=MusicTerm
+GenericName=Music Player
+Comment=A tiny terminal-style music player with synced lyrics
+Exec=musicterm
+Icon=musicterm
+Terminal=false
+Categories=AudioVideo;Audio;Player;
+Keywords=music;player;lyrics;audio;
+StartupWMClass=musicterm

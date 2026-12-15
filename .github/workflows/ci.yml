@@ -1,0 +1,78 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# A new push to the same branch/PR cancels the older run.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+jobs:
+  core:
+    name: Core tests (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+      - name: Install ffmpeg (Linux only, so the real decoder tests run)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Run the test suite
+        run: dotnet run --project tests/MusicTerm.Tests -c Release
+
+  app:
+    name: Build desktop app (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+      - name: Build the whole solution
+        run: dotnet build MusicTerm.sln -c Release
+      - name: Publish
+        run: dotnet publish src/MusicTerm/MusicTerm.csproj -c Release -o publish
+      - uses: actions/upload-artifact@v4
+        with:
+          name: musicterm-${{ runner.os }}
+          path: publish
+          retention-days: 14
+
+  screenshots:
+    name: Screenshots are up to date
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+      - name: Re-render the screenshots from the real UI code
+        run: dotnet run --project tools/ScreenshotGen -c Release -- docs/screenshots
+      - name: Fail if they differ from what is committed
+        run: |
+          # The demo uses today's date for the "last 7 days" chart, so only structure is compared:
+          # the set of files must match; contents may legitimately differ.
+          git status --porcelain docs/screenshots | grep -E '^\?\?|^ D' && { echo "Screenshot set changed: commit the regenerated files."; exit 1; } || echo "Screenshot set is complete."

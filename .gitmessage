@@ -1,0 +1,5 @@
+# <type>(optional scope): <summary, imperative, max 72 chars>
+#
+# Types: feat fix docs refactor perf test build ci chore
+# Body: why this change, not what (the diff shows what).
+# Footer: "Closes #123"   or   "BREAKING CHANGE: ..."

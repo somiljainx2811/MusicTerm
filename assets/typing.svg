@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="56" viewBox="0 0 900 56" role="img" aria-label="Play your music in a tiny always-on-top window. Lyrics follow along, even in Japanese or Korean. Search every song by a line you remember. Press Ctrl+P: every action, searchable. Runs on Fedora and Windows. Nothing leaves your machine.">
+<g>
+ <clipPath id="c0"><rect x="0" y="0" height="56" width="0"><animate attributeName="width" values="0;0;900;900;0;0" keyTimes="0.0000;0.0000;0.0760;0.1800;0.2000;1.0000" dur="20.0s" repeatCount="indefinite"/></rect></clipPath>
+ <text x="450.0" y="37" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Mono','DejaVu Sans Mono',Consolas,monospace" font-size="24" fill="#E6E8F0" clip-path="url(#c0)">Play your music in a tiny always-on-top window.</text>
+</g>
+<g>
+ <clipPath id="c1"><rect x="0" y="0" height="56" width="0"><animate attributeName="width" values="0;0;900;900;0;0" keyTimes="0.0000;0.2000;0.2760;0.3800;0.4000;1.0000" dur="20.0s" repeatCount="indefinite"/></rect></clipPath>
+ <text x="450.0" y="37" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Mono','DejaVu Sans Mono',Consolas,monospace" font-size="24" fill="#E6E8F0" clip-path="url(#c1)">Lyrics follow along, even in Japanese or Korean.</text>
+</g>
+<g>
+ <clipPath id="c2"><rect x="0" y="0" height="56" width="0"><animate attributeName="width" values="0;0;900;900;0;0" keyTimes="0.0000;0.4000;0.4760;0.5800;0.6000;1.0000" dur="20.0s" repeatCount="indefinite"/></rect></clipPath>
+ <text x="450.0" y="37" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Mono','DejaVu Sans Mono',Consolas,monospace" font-size="24" fill="#E6E8F0" clip-path="url(#c2)">Search every song by a line you remember.</text>
+</g>
+<g>
+ <clipPath id="c3"><rect x="0" y="0" height="56" width="0"><animate attributeName="width" values="0;0;900;900;0;0" keyTimes="0.0000;0.6000;0.6760;0.7800;0.8000;1.0000" dur="20.0s" repeatCount="indefinite"/></rect></clipPath>
+ <text x="450.0" y="37" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Mono','DejaVu Sans Mono',Consolas,monospace" font-size="24" fill="#E6E8F0" clip-path="url(#c3)">Press Ctrl+P: every action, searchable.</text>
+</g>
+<g>
+ <clipPath id="c4"><rect x="0" y="0" height="56" width="0"><animate attributeName="width" values="0;0;900;900;0;0" keyTimes="0.0000;0.8000;0.8760;0.9800;1.0000;1.0000" dur="20.0s" repeatCount="indefinite"/></rect></clipPath>
+ <text x="450.0" y="37" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Mono','DejaVu Sans Mono',Consolas,monospace" font-size="24" fill="#E6E8F0" clip-path="url(#c4)">Runs on Fedora and Windows. Nothing leaves your machine.</text>
+</g>
+</svg>

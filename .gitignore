@@ -1,0 +1,24 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+.idea/
+.vscode/
+*.log
+publish/
+artifacts/
+TestResults/
+
+## local state (never commit your own library or settings)
+state.json
+state.json.bak
+state.json.tmp
+stats.json
+library.cache.json
+*.m3u8.bak
+
+## OS
+.DS_Store
+Thumbs.db

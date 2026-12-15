@@ -1,0 +1,49 @@
+name: Bug report
+description: Something does not work as described
+labels: [bug, needs-triage]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for reporting. A few details make bugs much faster to fix.
+  - type: input
+    id: version
+    attributes:
+      label: MusicTerm version
+      description: "Run `musicterm --version` or see the About screen (F7)."
+      placeholder: 2.0.0
+    validations: { required: true }
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options: [Fedora Linux, Other Linux, Windows 11, Windows 10]
+    validations: { required: true }
+  - type: input
+    id: session
+    attributes:
+      label: Desktop / session (Linux)
+      description: GNOME or KDE, Wayland or X11
+      placeholder: GNOME 49, Wayland
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Press F2\n2. ..."
+    validations: { required: true }
+  - type: textarea
+    id: env
+    attributes:
+      label: Audio details (for sound problems)
+      description: "Linux: output of `ffmpeg -version | head -1` and `pactl info | head -5`. File format of the track."
+      render: shell
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error text or logs
+      description: Anything printed in the terminal you started it from. Do not include private paths if you prefer.
+      render: shell
