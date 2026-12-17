@@ -3,6 +3,7 @@ using System.Diagnostics;
 using System.Linq;
 using System.Threading.Tasks;
 using Avalonia.Controls;
+using Avalonia.Input.Platform;
 using Avalonia.Platform.Storage;
 using MusicTerm.Platform;
 
@@ -69,7 +70,7 @@ namespace MusicTerm
 
         public async Task<string?> GetClipboardTextAsync()
         {
-            try { return _window.Clipboard == null ? null : await _window.Clipboard.GetTextAsync(); }
+            try { return _window.Clipboard == null ? null : await _window.Clipboard.TryGetTextAsync(); }
             catch { return null; }
         }
 
