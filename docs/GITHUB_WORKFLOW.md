@@ -35,15 +35,15 @@ Then do these by hand (they cannot be scripted from a file):
 | Where | Do this |
 | --- | --- |
 | `.github/CODEOWNERS` | replace `@your-github-username` |
-| `.github/ISSUE_TEMPLATE/config.yml` | replace `OWNER/REPO` |
+| `.github/ISSUE_TEMPLATE/config.yml` | replace `somiljainx2811/MusicTerm` |
 | Settings → Code security | confirm *Dependabot alerts*, *Secret scanning* and *Private vulnerability reporting* are on |
 | Settings → Actions → General | *Workflow permissions*: read-only by default (the workflows request more only where needed) |
 | Settings → Branches (or Rulesets) | confirm the protection on `main` that the script created |
-| README | add the CI badge (below) once you know your `OWNER/REPO` |
+| README | add the CI badge (below) once you know your `somiljainx2811/MusicTerm` |
 
 ```markdown
-[![CI](https://github.com/OWNER/REPO/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/REPO/actions/workflows/ci.yml)
-[![CodeQL](https://github.com/OWNER/REPO/actions/workflows/codeql.yml/badge.svg)](https://github.com/OWNER/REPO/actions/workflows/codeql.yml)
+[![CI](https://github.com/somiljainx2811/MusicTerm/actions/workflows/ci.yml/badge.svg)](https://github.com/somiljainx2811/MusicTerm/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/somiljainx2811/MusicTerm/actions/workflows/codeql.yml/badge.svg)](https://github.com/somiljainx2811/MusicTerm/actions/workflows/codeql.yml)
 ```
 
 **Public or private?** The README says *all rights reserved*. A public repository lets others read and fork under GitHub's
