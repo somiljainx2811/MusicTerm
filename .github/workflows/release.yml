@@ -62,7 +62,7 @@ jobs:
           n="musicterm-${{ github.ref_name }}-${{ matrix.rid }}"
           if [ "${{ matrix.rid }}" = "win-x64" ]; then 7z a "$n.zip" "$n" >/dev/null; else tar -czf "$n.tar.gz" "$n"; fi
           ls -la
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: package-${{ matrix.rid }}
           path: |

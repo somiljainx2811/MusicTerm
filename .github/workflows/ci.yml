@@ -54,7 +54,7 @@ jobs:
         run: dotnet build MusicTerm.sln -c Release
       - name: Publish
         run: dotnet publish src/MusicTerm/MusicTerm.csproj -c Release -o publish
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: musicterm-${{ runner.os }}
           path: publish
