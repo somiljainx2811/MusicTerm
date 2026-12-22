@@ -18,7 +18,7 @@
     </PackageReference>
     <!-- Windows audio output and decoding. Referenced everywhere so one build runs on both OSes,
          but only ever loaded on Windows. -->
-    <PackageReference Include="NAudio" Version="2.2.1" />
+    <PackageReference Include="NAudio" Version="3.4.0" />
     <PackageReference Include="TagLibSharp" Version="2.3.0" />
   </ItemGroup>
 
